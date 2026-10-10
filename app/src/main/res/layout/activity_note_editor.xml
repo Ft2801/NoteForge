@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_screen"
+    android:orientation="vertical">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/editorToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/bg_surface"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/text_primary"
+        app:title=""
+        app:elevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingEnd="10dp">
+
+            <!-- Format/Extension Pill Selector: large 14sp -->
+            <TextView
+                android:id="@+id/tvFormatSelector"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_badge_extension"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text=".txt ▾"
+                android:textColor="@color/primary_indigo"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- Read-Only Mode Toggle -->
+            <ImageView
+                android:id="@+id/btnToggleReadMode"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Modalità lettura"
+                android:padding="10dp"
+                android:src="@drawable/ic_visibility"
+                app:tint="@color/text_secondary" />
+
+            <!-- Pin Toggle -->
+            <ImageView
+                android:id="@+id/btnTogglePin"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Fissa nota"
+                android:padding="10dp"
+                android:src="@drawable/ic_pin"
+                app:tint="@color/text_secondary" />
+
+            <!-- Export Button -->
+            <ImageView
+                android:id="@+id/btnExport"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Esporta nota"
+                android:padding="10dp"
+                android:src="@drawable/ic_share"
+                app:tint="@color/text_secondary" />
+
+            <!-- Manual Save Button -->
+            <ImageView
+                android:id="@+id/btnSave"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Salva nota"
+                android:padding="10dp"
+                android:src="@drawable/ic_save"
+                app:tint="@color/primary_indigo" />
+        </LinearLayout>
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.5dp"
+        android:background="@color/border_hairline" />
+
+    <!-- Title Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="10dp">
+
+        <EditText
+            android:id="@+id/etNoteTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:hint="@string/note_title_hint"
+            android:inputType="textCapSentences|textNoSuggestions"
+            android:maxLines="2"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_tertiary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Status & Stats sub-bar: 14sp clear readable -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvLiveStats"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/text_tertiary"
+                android:textSize="14sp"
+                tools:text="140 parole | 980 car | 0.8 KB" />
+
+            <TextView
+                android:id="@+id/tvAutosaveStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/accent_emerald"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Salvato 19:42" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Developer & Text Tools Strip -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="@color/bg_surface_variant"
+        android:scrollbars="none"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Find & Replace -->
+            <ImageView
+                android:id="@+id/btnToggleSearch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Cerca e sostituisci"
+                android:padding="8dp"
+                android:src="@drawable/ic_find_replace"
+                app:tint="@color/text_secondary" />
+
+            <!-- Text Utilities (Case, Sort, Deduplicate) -->
+            <ImageView
+                android:id="@+id/btnTextUtilities"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Strumenti testo"
+                android:padding="8dp"
+                android:src="@drawable/ic_text_fields"
+                app:tint="@color/text_secondary" />
+
+            <!-- Document Inspector / Advanced Stats -->
+            <ImageView
+                android:id="@+id/btnInspectDocument"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Ispettore documento"
+                android:padding="8dp"
+                android:src="@drawable/ic_info"
+                app:tint="@color/text_secondary" />
+
+            <!-- Copy All -->
+            <ImageView
+                android:id="@+id/btnCopyAll"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Copia tutto"
+                android:padding="8dp"
+                android:src="@drawable/ic_content_copy"
+                app:tint="@color/text_secondary" />
+
+            <!-- Line Numbers Toggle -->
+            <ImageView
+                android:id="@+id/btnToggleLineNumbers"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Mostra/Nascondi righe"
+                android:padding="8dp"
+                android:src="@drawable/ic_format_list_numbered"
+                app:tint="@color/text_secondary" />
+
+            <!-- Monospace / Sans Font Toggle -->
+            <ImageView
+                android:id="@+id/btnToggleFont"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Font monospazio"
+                android:padding="8dp"
+                android:src="@drawable/ic_font_download"
+                app:tint="@color/text_secondary" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1.5dp"
+        android:background="@color/border_hairline" />
+
+    <!-- Search & Replace collapsible toolbar -->
+    <LinearLayout
+        android:id="@+id/layoutSearchReplace"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface_variant"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <!-- Search Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etSearchNote"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search_input"
+                android:hint="Cerca nel testo..."
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvMatchCounter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textColor="@color/primary_indigo"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="1/4" />
+
+            <ImageView
+                android:id="@+id/btnPrevMatch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_up"
+                app:tint="@color/text_secondary" />
+
+            <ImageView
+                android:id="@+id/btnNextMatch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_down"
+                app:tint="@color/text_secondary" />
+
+            <ImageView
+                android:id="@+id/btnCloseSearch"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- Replace Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etReplaceNote"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_search_input"
+                android:hint="Sostituisci con..."
+                android:inputType="text"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReplaceOne"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginStart="10dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="Sostituisci"
+                android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReplaceAll"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginStart="6dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="Tutti"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/border_hairline" />
+    </LinearLayout>
+
+    <!-- Read-Only Banner -->
+    <LinearLayout
+        android:id="@+id/bannerReadOnlyMode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primary_indigo_light"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_visibility"
+            app:tint="@color/primary_indigo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="Modalita sola lettura attiva"
+            android:textColor="@color/primary_indigo"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Massive note banner -->
+    <LinearLayout
+        android:id="@+id/bannerMassiveNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/accent_amber_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@drawable/ic_speed"
+            app:tint="@color/accent_amber" />
+
+        <TextView
+            android:id="@+id/tvMassiveBannerText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="Nota massiccia: I/O asincrono attivo"
+            android:textColor="@color/accent_amber"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Main Text Editor View with synchronized Line Numbers -->
+    <ScrollView
+        android:id="@+id/scrollViewEditor"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Line Number Gutter: readable 16sp monospace -->
+            <TextView
+                android:id="@+id/tvLineNumbers"
+                android:layout_width="54dp"
+                android:layout_height="match_parent"
+                android:background="@color/gutter_bg"
+                android:fontFamily="monospace"
+                android:gravity="end"
+                android:lineSpacingExtra="6dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="18dp"
+                android:textColor="@color/gutter_text"
+                android:textSize="16sp"
+                tools:text="1\n2\n3\n4\n5" />
+
+            <View
+                android:id="@+id/gutterDivider"
+                android:layout_width="1.5dp"
+                android:layout_height="match_parent"
+                android:background="@color/border_hairline" />
+
+            <!-- Body EditText: large, comfortable 17sp font -->
+            <EditText
+                android:id="@+id/etNoteBody"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:gravity="top|start"
+                android:hint="@string/note_body_hint"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:lineSpacingExtra="6dp"
+                android:paddingStart="16dp"
+                android:paddingTop="18dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="56dp"
+                android:scrollbars="none"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary"
+                android:textSize="17sp" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoteForge</string>
+    <string name="app_subtitle">Gestore note ad alte prestazioni</string>
+    <string name="search_hint">Cerca per titolo, tag o formato...</string>
+    <string name="new_note">Nuova nota</string>
+    <string name="empty_title">Nessuna nota presente</string>
+    <string name="empty_desc">Crea una nuova nota ad alte prestazioni o genera una nota campione massiccia per testare il motore.</string>
+    <string name="create_first_note">Crea prima nota</string>
+    <string name="generate_massive_sample">Genera nota massiccia (100k)</string>
+    <string name="note_title_hint">Titolo della nota</string>
+    <string name="note_body_hint">Inizia a scrivere o incolla il tuo testo...</string>
+    <string name="pinned">Fissata</string>
+    <string name="unpinned">Non fissata</string>
+    <string name="export">Esporta</string>
+    <string name="delete">Elimina</string>
+    <string name="save">Salva</string>
+    <string name="saved">Salvato</string>
+    <string name="saving">Salvataggio...</string>
+    <string name="lines">righe</string>
+    <string name="words">parole</string>
+    <string name="chars">caratteri</string>
+    <string name="undo">Annulla</string>
+    <string name="note_deleted">Nota eliminata</string>
+    <string name="export_success">Esportazione completata</string>
+</resources>

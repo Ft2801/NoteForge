@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Steel & Deep Indigo Palette (Light) -->
+    <color name="bg_screen">#F8FAFC</color>
+    <color name="bg_surface">#FFFFFF</color>
+    <color name="bg_surface_variant">#F1F5F9</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="border_hairline">#E2E8F0</color>
+    <color name="border_focus">#6366F1</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_tertiary">#94A3B8</color>
+    <color name="text_code">#0F172A</color>
+
+    <color name="primary_indigo">#4338CA</color>
+    <color name="primary_indigo_light">#EEF2FF</color>
+    <color name="primary_indigo_container">#E0E7FF</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <color name="accent_amber">#D97706</color>
+    <color name="accent_amber_bg">#FEF3C7</color>
+
+    <color name="accent_emerald">#059669</color>
+    <color name="accent_emerald_bg">#D1FAE5</color>
+
+    <color name="accent_rose">#DC2626</color>
+    <color name="accent_rose_bg">#FEE2E2</color>
+
+    <color name="gutter_bg">#F1F5F9</color>
+    <color name="gutter_text">#94A3B8</color>
+
+    <color name="chip_selected_bg">#4338CA</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+    <color name="chip_unselected_bg">#F1F5F9</color>
+    <color name="chip_unselected_text">#334155</color>
+</resources>
